@@ -68,11 +68,11 @@ export default function InteractiveSpheres({ count }) {
     const isFooter = Boolean(under && under.closest('footer'))
     el.style.setProperty(
       '--sphere-color',
-      isFooter ? (light ? '#0b0b0b' : '#5b0f18') : (light ? '#5b0f18' : '#f8f1e7')
+      isFooter ? '#5b0f18' : (light ? '#5b0f18' : '#f8f1e7')
     )
     el.style.setProperty(
       '--sphere-outline',
-      isFooter ? (light ? '#5b0f18' : '#f8f1e7') : (light ? '#f8f1e7' : '#0b0b0b')
+      isFooter ? (light ? '#0b0b0b' : '#f8f1e7') : (light ? '#f8f1e7' : '#0b0b0b')
     )
   }
 

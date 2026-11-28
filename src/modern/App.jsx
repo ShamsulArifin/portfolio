@@ -6,6 +6,7 @@ import Explore from './components/Explore.jsx'
 import Footer from './components/Footer.jsx'
 import CustomCursor from './components/CustomCursor.jsx'
 import InteractiveSpheres from './components/InteractiveSpheres.jsx'
+import GraphPings from './components/GraphPings.jsx'
 import useReveal from './hooks/useReveal.js'
 import useVisitorCount from './hooks/useVisitorCount.js'
 
@@ -32,6 +33,7 @@ export default function App() {
       </main>
       <Footer count={visitorCount} />
       <InteractiveSpheres count={visitorCount} />
+      <GraphPings />
       <CustomCursor />
     </>
   )
