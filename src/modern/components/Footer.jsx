@@ -4,7 +4,7 @@ import VisitorCounter from './VisitorCounter.jsx'
 export default function Footer({ count }) {
   return (
     <footer className="footer">
-      <div className="container footer__inner" data-reveal>
+      <div className="container footer__inner">
         <div className="footer__brand">{profile.shortName}<span className="brand__mark">*</span></div>
         <div className="footer__links">
           {socials.map((s) => (

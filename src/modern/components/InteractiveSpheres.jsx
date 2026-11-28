@@ -62,10 +62,18 @@ export default function InteractiveSpheres({ count }) {
     const under = underAt(x, y)
     el.classList.toggle('over-content', Boolean(under && under.closest(contentSelector)))
 
-    // Always choose the palette color that contrasts with what is underneath.
+    // Pick a palette color that contrasts with the background, and give the
+    // footer its own treatment so crossing it reads as a visible color shift.
     const light = luminance(backgroundAt(under || document.body)) > 0.35
-    el.style.setProperty('--sphere-color', light ? '#5b0f18' : '#f8f1e7')
-    el.style.setProperty('--sphere-outline', light ? '#f8f1e7' : '#0b0b0b')
+    const isFooter = Boolean(under && under.closest('footer'))
+    el.style.setProperty(
+      '--sphere-color',
+      isFooter ? (light ? '#0b0b0b' : '#5b0f18') : (light ? '#5b0f18' : '#f8f1e7')
+    )
+    el.style.setProperty(
+      '--sphere-outline',
+      isFooter ? (light ? '#5b0f18' : '#f8f1e7') : (light ? '#f8f1e7' : '#0b0b0b')
+    )
   }
 
   useEffect(() => {
