@@ -4,7 +4,7 @@
 - :: Software Engineer .. Game Developer .. ::
 - 👀 I’m interested in Game Development and Machine Learning
 - 🌱 I’m currently learning to build a Game Engine and Deep Learning
-- 📫 How to reach me arifinbd6@gmail.com 
+- 📫 How to reach me shamsarifin.dev@gmail.com 
 
 <!---
 ShamsulArifin/ShamsulArifin is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
