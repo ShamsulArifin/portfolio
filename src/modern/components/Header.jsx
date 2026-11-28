@@ -3,6 +3,7 @@ import { profile } from '../data/site.js'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
     return localStorage.getItem('arifin-theme') === 'light' ? 'light' : 'dark'
@@ -19,8 +20,23 @@ export default function Header() {
 
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
+  useEffect(() => {
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return (
     <header className="header">
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="header__inner container">
         <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
           {profile.shortName}<span className="brand__mark">*</span>

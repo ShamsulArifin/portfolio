@@ -20,6 +20,11 @@ export default function Experience() {
               <span className="experience-row__role">{job.role}</span>
               <span className="experience-row__org">
                 {job.org} <span className="experience-row__place">/ {job.place}</span>
+                {job.highlights && (
+                  <ul className="experience-row__highlights">
+                    {job.highlights.map((line) => <li key={line}>{line}</li>)}
+                  </ul>
+                )}
               </span>
             </div>
           ))}

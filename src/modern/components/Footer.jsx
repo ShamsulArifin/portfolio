@@ -12,6 +12,13 @@ export default function Footer({ count }) {
           ))}
         </div>
         <VisitorCounter count={count} />
+        <button
+          className="back-to-top"
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          ↑ TOP
+        </button>
         <span className="footer__copy">© {new Date().getFullYear()} {profile.name.toUpperCase()}</span>
       </div>
     </footer>
